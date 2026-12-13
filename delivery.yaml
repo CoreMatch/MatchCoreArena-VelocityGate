@@ -1,0 +1,29 @@
+# MatchCoreArena-VelocityGate 交付配置（grail ci）。
+#
+# 本仓是 kind: plugin 的 JVM 产物：装进 Velocity 代理进程，没有自己的进程、端口
+# 与健康面，生态内当前也没有可编排的代理实例。因此本配置只声明构建与签名分发，
+# 不声明 desired / constraints 与环境清单——只能以
+#   grail ci --config delivery.yaml --environment production --project velocitygate --no-submit-delivery
+# 发布；直接提交交付版本会因缺少期望配置而显式报错，不会生成半截交付。
+# 宿主侧的安装与重载仍由已授权的宿主集成承担（见 deploy-manifest.yaml 的 plugin 段）。
+# 令牌只从环境变量读取，秘密不进本文件（见 Grail README）。
+projects:
+  velocitygate:
+    repo: .
+    git_repo: CoreMatch/MatchCoreArena-VelocityGate
+    service_id: velocitygate
+    grail_project: velocitygate
+    channel: ci
+    build:
+      # 需要 JDK 17；依赖经 PaperMC 仓库解析（velocity-api 为 provided 作用域）。
+      check:
+        - mvn -B -ntp test
+      build:
+        - mvn -B -ntp package -DskipTests
+      platforms: [any]
+      artifacts:
+        - {resource: velocitygate, path: target/velocitygate-1.0.0.jar, platform: any}
+    depends_on: []
+environments:
+  production:
+    grail_base_url: http://www.lan:2780
