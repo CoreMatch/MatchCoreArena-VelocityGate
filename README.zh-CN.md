@@ -21,6 +21,10 @@ MatchCoreArena VelocityGate 是面向 Velocity 3.4.0 的 Java 17 插件，将已
 - [MatchCoreArena Server](https://github.com/CoreMatch/MatchCoreArena-Server) — 分配来源
 - [MCA-Cascade](https://github.com/CoreMatch/MCA-Cascade) — Cascade 侧决策库
 
+## 从源码构建
+
+使用 JDK 17 或支持 Java 17 编译目标的较新 JDK，运行 `mvn package`。Maven 会运行路由和 HTTP 客户端测试，并生成 `target/velocitygate-1.0.0.jar`。插件以 Velocity API 3.4.0 为编译目标。将 JAR 放入代理的插件目录，在生成的 `velocitygate.json` 中配置 Arena 服务和大厅后端后再使用。
+
 ## 适用范围
 
 VelocityGate 不是负载均衡器，也不负责按游戏模式分流；不宣称已完成生产部署或真实玩家客户端验证。

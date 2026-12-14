@@ -21,6 +21,10 @@ MatchCoreArena VelocityGate is a Java 17 plugin for Velocity 3.4.0 that routes a
 - [MatchCoreArena Server](https://github.com/CoreMatch/MatchCoreArena-Server) — assignment source
 - [MCA-Cascade](https://github.com/CoreMatch/MCA-Cascade) — Cascade-side decision library
 
+## Build from source
+
+Run `mvn package` with JDK 17 or a later JDK that can target Java 17. Maven runs the router and HTTP client tests and writes `target/velocitygate-1.0.0.jar`. The plugin is built against Velocity API 3.4.0. Use the proxy's plugins directory for installation and configure the Arena service and lobby backend in the generated `velocitygate.json` before using it.
+
 ## Scope
 
 VelocityGate is not a load balancer or mode router. Production deployment and validation with real human clients are not claimed.
