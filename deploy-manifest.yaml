@@ -4,6 +4,11 @@
 # kind=plugin：插件型产物（Velocity 代理插件 jar），装进 Velocity 代理进程，
 # 没有自己的进程/端口/健康面。编排器对插件条目只登记与校验、不执行安装
 # （阶段未设）；安装步骤见 Armorial Wiki deploy/matchcorearena-velocitygate.md。
+#
+# 受保护路径口径（契约 1.19.0 / 规格 §9 D4，2026-12-14 第三段统一）：本清单**有意
+# 不声明 baremetal.protected_paths**——kind=plugin 没有 baremetal 单元、没有安装根
+# 与自有状态目录，快照/恢复步骤对它恒不适用（DeclaresProtectedPaths()=false）。
+# jar 落进宿主 Velocity 的 plugins/ 目录，其备份属宿主侧职责。这不是漏项。
 manifest_version: 1
 kind: plugin
 project: velocitygate
